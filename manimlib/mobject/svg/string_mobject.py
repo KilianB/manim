@@ -46,21 +46,27 @@ class StringMobject(SVGMobject, ABC):
     def __init__(
         self,
         string: str,
-        fill_color: ManimColor = DEFAULT_MOBJECT_COLOR,
+        fill_color: ManimColor = None,
         fill_border_width: float = 0.5,
-        stroke_color: ManimColor = DEFAULT_MOBJECT_COLOR,
+        stroke_color: ManimColor = None,
         stroke_width: float = 0,
-        base_color: ManimColor = DEFAULT_MOBJECT_COLOR,
+        base_color: ManimColor = None,
         isolate: Selector = (),
         protect: Selector = (),
         # When set to true, only the labelled svg is
         # rendered, and its contents are used directly
         # for the body of this String Mobject
         use_labelled_svg: bool = False,
+        color: ManimColor = None,
         **kwargs
     ):
+        # An explicit fill_color, stroke_color or base_color wins; otherwise color sets all
+        # three, as it does on other mobjects. Before, the defaults were passed explicitly and
+        # applied after construction, so Text("x", color=RED) came out white.
+        fill_color = fill_color or color or DEFAULT_MOBJECT_COLOR
+        stroke_color = stroke_color or color or DEFAULT_MOBJECT_COLOR
         self.string = string
-        self.base_color = base_color or DEFAULT_MOBJECT_COLOR
+        self.base_color = base_color or color or DEFAULT_MOBJECT_COLOR
         self.isolate = isolate
         self.protect = protect
         self.use_labelled_svg = use_labelled_svg
